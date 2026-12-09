@@ -4,5 +4,15 @@ resource "azurerm_storage_account_static_website" "storage_account_static_websit
   storage_account_id = each.value.storage_account_id
   error_404_document = each.value.error_404_document
   index_document     = each.value.index_document
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
