@@ -27,6 +27,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.storage_account_static_websites : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.storage_account_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.storage_account_static_websites : (
         v.error_404_document == null || (length(v.error_404_document) > 0)
       )
     ])
@@ -40,6 +48,5 @@ EOT
     ])
     error_message = "all of: must not contain any of: /; must be between 3 and 255 characters"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
